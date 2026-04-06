@@ -1,0 +1,24 @@
+{
+	// 填写账号 Cookie(自行查询如何获取cookie)
+	"cookie": "",
+	"maxliveroom": 200,
+	"danmaku": {
+		// 控制是否接收弹幕。按 Alt+H 可显示/隐藏弹幕
+		"enable": true,
+		"server": "http://127.0.0.1:5000",
+		// 字体
+		"font": "微软雅黑",
+		// 字号
+		"fontSize": 30.0,
+		// 弹幕不透明度，取值范围 0.0 ~ 1.0
+		"opacity": 0.8,
+		// 弹幕显示区域大小，取值范围 0.0 ~ 1.0
+		"displayArea": 0.8,
+		// 弹幕显示时间
+		"stayTime": 15.0
+	},
+	// 本地弹幕代理默认不保存 ASS 文件；如需保存，可在 Danmaku_to_ass_proxy/bilibili_config.json 中启用
+	// 播放单个视频时是否显示推荐的视频
+	"showRecommendedVideos": true,
+	"debug": false
+}

@@ -1,0 +1,93 @@
+2026-01-19 00:48:00,483 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.2.36:5000
+2026-01-19 00:48:00,483 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-19 00:48:02,444 - INFO - 弹幕服务器已启动
+2026-01-19 00:48:02,445 - INFO - 正在启动 PotPlayer: D:\Program Files\Pure Codec\x64\PotPlayerMini64.exe
+2026-01-19 00:48:02,468 - INFO - PotPlayer 已启动，进程ID: 24544
+2026-01-19 00:48:12,965 - INFO - 收到弹幕请求 - CID: 54265995
+2026-01-19 00:48:12,969 - INFO - 参数 - 字体: 微软雅黑, 大小: 40, 透明度: 0.8
+2026-01-19 00:48:12,971 - INFO - 获取弹幕XML: https://api.bilibili.com/x/v1/dm/list.so?oid=54265995
+2026-01-19 00:48:13,462 - INFO - 成功获取XML弹幕，弹幕数: 1322
+2026-01-19 00:48:13,474 - INFO - 解析到 1322 条弹幕
+2026-01-19 00:48:13,533 - INFO - 生成ASS字幕，弹幕数: 1322，长度: 157463
+2026-01-19 00:48:13,533 - INFO - 返回ASS字幕，长度: 157463
+2026-01-19 00:48:13,537 - INFO - 127.0.0.1 - - [19/Jan/2026 00:48:13] "GET /subtitle?font=微软雅黑&font_size=40&alpha=0.8&display_area=0.8&duration_marquee=15&duration_still=15&cid=54265995 HTTP/1.1" 200 -
+2026-01-19 00:48:37,025 - INFO - PotPlayer 已退出
+2026-01-19 00:48:37,026 - INFO - 弹幕服务器关闭
+2026-01-19 01:11:08,285 - WARNING - 配置文件不存在: bilibili_config.json，使用默认配置
+2026-01-19 01:11:08,301 - INFO - ASS文件保存路径: D:\Videos\Danmaku_to_ass_proxy
+2026-01-19 01:11:08,303 - INFO - 弹幕转换器初始化完成
+2026-01-19 01:11:08,344 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.2.36:5000
+2026-01-19 01:11:08,344 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-19 01:11:10,329 - INFO - 弹幕服务器已启动
+2026-01-19 01:11:38,479 - INFO - 收到弹幕请求 - CID: 54265995
+2026-01-19 01:11:38,479 - INFO - 尝试获取视频信息: https://api.bilibili.com/x/v1/dm/list.so?oid=54265995
+2026-01-19 01:11:39,200 - INFO - 获取弹幕XML: https://api.bilibili.com/x/v1/dm/list.so?oid=54265995
+2026-01-19 01:11:39,484 - INFO - 成功获取XML弹幕，弹幕数: 1322
+2026-01-19 01:11:39,484 - INFO - 尝试获取视频信息: https://api.bilibili.com/x/v1/dm/list.so?oid=54265995
+2026-01-19 01:11:42,155 - INFO - 尝试获取视频信息: https://api.bilibili.com/x/v1/dm/list.so?oid=54265995
+2026-01-19 01:11:42,379 - INFO - 解析到 1322 条弹幕
+2026-01-19 01:11:42,430 - INFO - 生成ASS字幕，弹幕数: 1322，长度: 157458
+2026-01-19 01:11:42,433 - INFO - ASS文件已保存: D:\Videos\Danmaku_to_ass_proxy\B站弹幕_20190322\B站弹幕_20190322_第1集_CID_54265995_8073c121.ass
+2026-01-19 01:11:42,435 - INFO - 返回ASS字幕，长度: 157458
+2026-01-19 01:11:42,436 - INFO - 127.0.0.1 - - [19/Jan/2026 01:11:42] "GET /subtitle?font=微软雅黑&font_size=40&alpha=0.8&display_area=0.8&duration_marquee=15&duration_still=15&cid=54265995 HTTP/1.1" 200 -
+2026-01-19 01:12:20,679 - INFO - 收到弹幕请求 - CID: 54265995
+2026-01-19 01:12:20,679 - INFO - 尝试获取视频信息: https://api.bilibili.com/x/v1/dm/list.so?oid=54265995
+2026-01-19 01:12:20,870 - INFO - 从本地加载ASS文件: D:\Videos\Danmaku_to_ass_proxy\B站弹幕_20190322\B站弹幕_20190322_第1集_CID_54265995_8073c121.ass
+2026-01-19 01:12:20,870 - INFO - 使用本地缓存的ASS文件 - CID: 54265995
+2026-01-19 01:12:20,870 - INFO - 127.0.0.1 - - [19/Jan/2026 01:12:20] "GET /subtitle?font=微软雅黑&font_size=40&alpha=0.8&display_area=0.8&duration_marquee=15&duration_still=15&cid=54265995 HTTP/1.1" 200 -
+2026-01-19 01:12:50,995 - INFO - 收到弹幕请求 - CID: 54266048
+2026-01-19 01:12:50,995 - INFO - 尝试获取视频信息: https://api.bilibili.com/x/v1/dm/list.so?oid=54266048
+2026-01-19 01:12:51,216 - INFO - 获取弹幕XML: https://api.bilibili.com/x/v1/dm/list.so?oid=54266048
+2026-01-19 01:12:51,431 - INFO - 成功获取XML弹幕，弹幕数: 1278
+2026-01-19 01:12:51,431 - INFO - 尝试获取视频信息: https://api.bilibili.com/x/v1/dm/list.so?oid=54266048
+2026-01-19 01:12:52,821 - INFO - 尝试获取视频信息: https://api.bilibili.com/x/v1/dm/list.so?oid=54266048
+2026-01-19 01:12:53,221 - INFO - 解析到 1278 条弹幕
+2026-01-19 01:12:53,261 - INFO - 生成ASS字幕，弹幕数: 1278，长度: 153051
+2026-01-19 01:12:53,271 - INFO - ASS文件已保存: D:\Videos\Danmaku_to_ass_proxy\B站弹幕_20190613\B站弹幕_20190613_第1集_CID_54266048_8073c121.ass
+2026-01-19 01:12:53,274 - INFO - 返回ASS字幕，长度: 153051
+2026-01-19 01:12:53,274 - INFO - 127.0.0.1 - - [19/Jan/2026 01:12:53] "GET /subtitle?font=微软雅黑&font_size=40&alpha=0.8&display_area=0.8&duration_marquee=15&duration_still=15&cid=54266048 HTTP/1.1" 200 -
+2026-01-19 01:22:28,591 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.2.36:5000
+2026-01-19 01:22:28,591 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-19 01:22:30,575 - INFO - 弹幕服务器已启动
+2026-01-19 01:22:30,580 - INFO - 正在启动 PotPlayer: D:\Program Files\Pure Codec\x64\PotPlayerMini64.exe
+2026-01-19 01:22:30,597 - INFO - PotPlayer 已启动，进程ID: 22752
+2026-01-19 01:22:36,053 - INFO - PotPlayer 已退出
+2026-01-19 01:22:36,053 - INFO - 弹幕服务器关闭
+2026-01-19 01:23:01,350 - INFO - 已创建默认配置文件: config.ini
+2026-01-19 01:23:01,377 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.2.36:5000
+2026-01-19 01:23:01,377 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-19 01:23:03,378 - INFO - 弹幕服务器已启动
+2026-01-19 01:23:03,378 - INFO - 正在启动 PotPlayer: D:\Program Files\Pure Codec\x64\PotPlayerMini64.exe
+2026-01-19 01:23:03,413 - INFO - PotPlayer 已启动，进程ID: 6232
+2026-01-19 01:23:43,095 - INFO - PotPlayer 已退出
+2026-01-19 01:23:43,095 - INFO - 弹幕服务器关闭
+2026-01-19 17:12:48,776 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.2.36:5000
+2026-01-19 17:12:48,776 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-19 17:12:50,774 - INFO - 弹幕服务器已启动
+2026-01-19 17:12:50,774 - INFO - 正在启动 PotPlayer: D:\Program Files\Pure Codec\x64\PotPlayerMini64.exe
+2026-01-19 17:12:50,793 - INFO - PotPlayer 已启动，进程ID: 22028
+2026-01-19 17:13:07,932 - INFO - 收到弹幕请求 - CID: 54265950
+2026-01-19 17:13:07,932 - INFO - 参数 - 字体: 微软雅黑, 大小: 40, 透明度: 0.8
+2026-01-19 17:13:07,932 - INFO - 获取弹幕XML: https://api.bilibili.com/x/v1/dm/list.so?oid=54265950
+2026-01-19 17:13:08,194 - INFO - 成功获取XML弹幕，弹幕数: 1650
+2026-01-19 17:13:08,210 - INFO - 解析到 1650 条弹幕
+2026-01-19 17:13:08,309 - INFO - 生成ASS字幕，弹幕数: 1650，长度: 195828
+2026-01-19 17:13:08,309 - INFO - 返回ASS字幕，长度: 195828
+2026-01-19 17:13:08,312 - INFO - 127.0.0.1 - - [19/Jan/2026 17:13:08] "GET /subtitle?font=微软雅黑&font_size=40&alpha=0.8&display_area=0.8&duration_marquee=15&duration_still=15&cid=54265950 HTTP/1.1" 200 -
+2026-01-19 17:18:04,758 - INFO - PotPlayer 已退出
+2026-01-19 17:18:04,758 - INFO - 弹幕服务器关闭

@@ -1,0 +1,58 @@
+{
+	// 填写账号 Cookie
+	"cookie": "",
+	"maxliveroom": 200,
+	"danmaku": {
+		// 控制是否接收弹幕。按 Alt+H 可显示/隐藏弹幕
+		"enable": true,
+		// 弹幕服务器地址：原地址作为备用，新增本地代理选项
+		"server": "http://localhost:5000",
+		// 新增：是否启用本地弹幕代理
+		"useLocalProxy": true,
+		// 新增：本地代理服务器地址（当useLocalProxy为true时生效）
+		"localProxy": "http://localhost:5000",
+		// 字体
+		"font": "微软雅黑",
+		// 字号
+		"fontSize": 40.0,
+		// 弹幕不透明度，取值范围 0.0 ~ 1.0
+		"opacity": 0.8,
+		// 弹幕显示区域大小，取值范围 0.0 ~ 1.0
+		"displayArea": 0.8,
+		// 弹幕显示时间
+		"stayTime": 15.0
+	},
+	// 播放单个视频时是否显示推荐的视频
+	"showRecommendedVideos": true,
+	"debug": false,
+	// 新增：弹幕代理相关配置
+	"danmakuProxy": {
+		// 是否启用弹幕过滤
+		"filterEnabled": true,
+		// 过滤词列表（正则表达式）
+		"blockPatterns": [
+			"\\*广告\\*",
+			"卖.*QQ",
+			"加.*微信",
+			"刷.*弹幕"
+		],
+		// 最大弹幕长度（超过则截断）
+		"maxLength": 30,
+		// 弹幕缓存时间（秒）
+		"cacheTTL": 3600,
+		// 备用弹幕源（按顺序尝试）
+		"backupSources": [
+			"https://api.bilibili.com/x/v1/dm/list.so?oid={cid}",
+			"https://comment.bilibili.com/{cid}.xml"
+		]
+	},
+	"assSave": {
+			"enabled": true,
+			"savePath": "D:\\Videos\\Danmaku_to_ass_proxy",
+			"folderBySeason": true,
+			"filenameByEpisode": true,
+			"filenameFormat": "{season_name}_{episode_title}.ass",
+			"cacheEnabled": true,
+			"cacheDays": 30
+	}
+}

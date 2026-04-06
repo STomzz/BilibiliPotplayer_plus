@@ -1,0 +1,37 @@
+{
+    "danmaku": {
+        "enable": true,
+        "server": "http://localhost:5000",
+        "useLocalProxy": true,
+        "localProxy": "http://localhost:5000",
+        "font": "微软雅黑",
+        "fontSize": 40.0,
+        "opacity": 0.8,
+        "displayArea": 0.8,
+        "stayTime": 15.0
+    },
+    "danmakuProxy": {
+        "filterEnabled": true,
+        "blockPatterns": [
+            "\\*广告\\*",
+            "卖.*QQ",
+            "加.*微信",
+            "刷.*弹幕"
+        ],
+        "maxLength": 30,
+        "cacheTTL": 3600,
+        "backupSources": [
+            "https://api.bilibili.com/x/v1/dm/list.so?oid={cid}",
+            "https://comment.bilibili.com/{cid}.xml"
+        ]
+    },
+    "assSave": {
+        "enabled": false,
+        "savePath": "",
+        "folderBySeason": true,
+        "filenameByEpisode": true,
+        "filenameFormat": "{season_name}_{episode_title}.ass",
+        "cacheEnabled": true,
+        "cacheDays": 30
+    }
+}
