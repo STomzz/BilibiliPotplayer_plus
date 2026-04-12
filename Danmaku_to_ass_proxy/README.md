@@ -1,108 +1,100 @@
-# BilibiliPotPlayer / Danmaku_to_ass_proxy
+# Danmaku_to_ass_proxy
 
-这个工具用于给 `BilibiliPotPlayer` 提供本地弹幕和字幕代理能力。
+BilibiliPotPlayer 的弹幕代理服务，提供以下功能：
 
-它启动一个本地 HTTP 服务，把 B 站 XML 弹幕转换成 ASS 字幕，并把站内普通字幕代理为 SRT，供 PotPlayer 通过插件配置加载。
+- 将 B 站 XML 弹幕转换为 ASS 字幕
+- 代理站内普通字幕并转为 SRT
+- 通过 HTTP API 提供给 PotPlayer 调用
+
+## 演示
+
+![演示](../PixPin_2026-04-12_16-07-39.gif)
 
 ## 文件
 
-- `Danmaku_to_ass_proxy.py`: 主程序
-- `config.ini`: 本地服务和 PotPlayer 启动配置
-- `bilibili_config.json`: 弹幕样式、过滤、缓存和 ASS 保存配置
-- `requirements.txt`: Python 依赖
-- `build_windows.bat`: Windows 打包脚本
-- `potplayer_launcher.py`: PotPlayer 与代理的生命周期启动器
-- `launch_potplayer_hidden_proxy.bat`: 后台启动代理并打开 PotPlayer
-- `launch_potplayer_console_proxy.bat`: 显示终端启动代理并打开 PotPlayer
+| 文件 | 说明 |
+|------|------|
+| `Danmaku_to_ass_proxy.py` | 主程序 |
+| `config.ini` | 配置文件（所有配置集中在此） |
+| `bilibili_config.json` | 弹幕样式、过滤配置 |
+| `requirements.txt` | Python 依赖 |
+| `bilibili_launcher_console.bat` | 启动器（显式终端） |
+| `bilibili_launcher_silent.bat` | 启动器（隐藏终端） |
+| `bilibili_launcher_debug.bat` | 启动器（调试） |
+| `stop_service.bat` | 停止服务 |
 
-## 启动
+## 快速启动
 
 ```bash
-cd BilibiliPotPlayer-master/Danmaku_to_ass_proxy
-python -m pip install -r requirements.txt
+# 安装依赖
+pip install -r requirements.txt
+
+# 启动服务
 python Danmaku_to_ass_proxy.py
 ```
 
-默认监听地址是 `http://127.0.0.1:5000`。
+默认监听 `http://127.0.0.1:5000`
 
-## 启动器
+## API 接口
 
-PotPlayer 插件脚本本身不能直接启动外部 Python 进程，所以“把 B 站链接粘给 PotPlayer 时再瞬时拉起代理”这件事，不能直接在 `MediaPlayParse - Bilibili.as` 里完成。
+| 接口 | 说明 |
+|------|------|
+| `GET /subtitle?cid=<cid>` | 返回 ASS 弹幕字幕 |
+| `GET /subtitle?url=<url>` | 代理普通字幕并转为 SRT |
+| `GET /test/<cid>` | 预览 ASS 内容 |
+| `GET /health` | 健康检查 |
+| `POST /reload` | 重新加载配置 |
 
-当前目录改成了启动器方案，不再推荐 Windows 开机自启。
+## 配置
 
-可用启动器：
+所有配置集中在 `config.ini`：
 
-- `launch_potplayer_hidden_proxy.bat`
-- `launch_potplayer_console_proxy.bat`
+```ini
+[PotPlayer]
+Path = D:\Program Files\PotPlayer\PotPlayerMini64.exe
 
-它们会：
+[Server]
+Host = 127.0.0.1
+Port = 5000
 
-- 检查代理是否已经在线
-- 如果不在线，则自动启动代理
-- 启动 PotPlayer
-- 等待 PotPlayer 退出
-- 自动关闭本次启动器拉起的代理
+[Conda]
+Environment = torch
 
-日常使用建议：
+[Bilibili]
+Cookie = 
 
-- 直接双击 `launch_potplayer_hidden_proxy.bat`
+[Danmaku]
+Enable = true
+Font = Microsoft YaHei
+FontSize = 30
+Opacity = 0.8
+DisplayArea = 0.8
+StayTime = 15
 
-排查问题时建议：
+[Launcher]
+ProxyMode = console
+TerminalProfile = Command Prompt
+```
 
-- 使用 `launch_potplayer_console_proxy.bat`
+## 启动器说明
 
-## 接口
+| 启动器 | 说明 |
+|--------|------|
+| `bilibili_launcher_console.bat` | 显示终端窗口，可查看日志 |
+| `bilibili_launcher_silent.bat` | 后台运行，无窗口 |
+| `bilibili_launcher_debug.bat` | 调试模式，详细输出 |
 
-- `/subtitle?cid=<cid>`: 返回 ASS 弹幕字幕
-- `/subtitle?url=<subtitle_url>`: 代理普通字幕并转为 SRT
-- `/test/<cid>`: 预览 ASS 内容
-- `/health`: 健康检查
-- `/reload`: 重新加载 `config.ini` 和 `bilibili_config.json`
+**切换方式**：将想要的启动器改名为 `bilibili_launcher.bat`
 
-## 与 BilibiliPotPlayer 集成
+## 与 PotPlayer 插件配合
 
-确保 PotPlayer 使用的 `Media/PlayParse/Bilibili_Config.json` 里弹幕配置指向本地代理：
+确保 `Media/PlayParse/Bilibili_Config.json` 中弹幕配置指向本地代理：
 
 ```json
 {
   "danmaku": {
     "enable": true,
-    "server": "http://127.0.0.1:5000",
-    "useLocalProxy": true,
-    "localProxy": "http://127.0.0.1:5000"
+    "server": "http://127.0.0.1:5000"
   }
 }
 ```
-
-## 配置说明
-
-主要配置文件有两个：
-
-- `config.ini`: 本地监听地址和 PotPlayer 启动行为
-- `bilibili_config.json`: 弹幕样式、过滤、缓存和 ASS 保存策略
-
-当前默认配置里：
-
-- `assSave.enabled = false`
-
-也就是默认不保存 ASS 文件。如果以后想保存，再把它打开并设置 `savePath`。
-
-## 打包 Windows 可执行文件
-
-在 Windows 机器上进入 `BilibiliPotPlayer-master\Danmaku_to_ass_proxy` 目录后，可以直接运行：
-
-```bat
-build_windows.bat
-```
-
-也可以手动执行：
-
-```bash
-python -m pip install -r requirements.txt pyinstaller
-python -m PyInstaller --clean --noconfirm danmaku_to_ass_proxy.spec
-```
-
-打包输出文件是：
-
-- `Danmaku_to_ass_proxy/dist/danmaku_to_ass_proxy.exe`

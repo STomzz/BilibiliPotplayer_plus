@@ -32,14 +32,12 @@ from flask import Flask, Response, jsonify, request
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_INI_PATH = BASE_DIR / "config.ini"
 BILIBILI_CONFIG_PATH = BASE_DIR / "bilibili_config.json"
-LOG_PATH = BASE_DIR / "danmaku_ass_proxy.log"
 
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
     handlers=[
-        logging.FileHandler(LOG_PATH, encoding="utf-8"),
         logging.StreamHandler(),
     ],
 )
@@ -580,6 +578,8 @@ def _build_request_params() -> Dict[str, object]:
 def subtitle() -> Response:
     subtitle_url = (request.args.get("url") or "").strip()
     if subtitle_url:
+        logger.info("=" * 50)
+        logger.info("Fetching subtitle: %s", subtitle_url)
         subtitle_content = converter.fetch_remote_subtitle(subtitle_url)
         status_code = 200 if subtitle_content else 502
         return Response(
@@ -598,6 +598,8 @@ def subtitle() -> Response:
             headers={"Access-Control-Allow-Origin": "*"},
         )
 
+    logger.info("=" * 50)
+    logger.info("Processing danmaku for CID: %s", cid)
     ass_content = converter.get_ass_for_cid(cid, params)
     return Response(
         ass_content,
